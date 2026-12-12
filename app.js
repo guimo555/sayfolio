@@ -2,6 +2,7 @@
   const I18N = {
     en: {
       navPreview: 'Live Preview',
+      navFreeTool: 'Free PNG Card Tool',
       navFeatures: 'Features',
       navPricing: 'Pricing',
       navPrivacy: 'Privacy',
@@ -48,10 +49,12 @@
       btnBuyCn: '中国区买断 (¥29 · 爱发电)',
       installTitle: 'Ready to Own Your AI Conversations?',
       installDesc: 'Works on Microsoft Edge, Google Chrome, Brave, and Arc (Manifest V3). Pro buyers receive instant offline activation key + direct install guide.',
+      btnTryWebTool: 'Try Free Online Chat Card & Redactor Tool',
       siblingLink: 'Also try StepFolio — Local Visual SOP Recorder',
     },
     zh: {
       navPreview: '效果预览',
+      navFreeTool: '免费长图脱敏工具',
       navFeatures: '核心功能',
       navPricing: '买断定价',
       navPrivacy: '隐私承诺',
@@ -98,6 +101,7 @@
       btnBuyCn: '中国区买断 (¥29 · 爱发电)',
       installTitle: '现在就开始沉淀你的高价值 AI 对话',
       installDesc: '支持 Microsoft Edge、Google Chrome、Brave 与 Arc（Manifest V3）。购买专业版后立得离线激活码与完整上手指引。',
+      btnTryWebTool: '免安装试用：免费 AI 对话长图与脱敏工具',
       siblingLink: '同系列免费/买断工具：StepFolio（步册）本地可视化 SOP 录制器',
     },
   };

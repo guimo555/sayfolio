@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online AI Chat to PNG Card &amp; Secret Redactor — SayFolio</title>
+  <meta name="description" content="Free 100% local online tool to turn ChatGPT, Claude, Gemini & DeepSeek conversations into clean shareable 2x PNG cards or Obsidian Markdown, with 1-click API key & email redaction. Zero uploads.">
+  <meta property="og:title" content="Free AI Chat to PNG Card & Secret Redactor — SayFolio">
+  <meta property="og:description" content="Paste any AI conversation, auto-redact API keys & emails locally, and download a 2x Retina PNG share card or Obsidian Markdown. 100% browser-side, zero uploads.">
+  <meta property="og:image" content="https://guimo555.github.io/sayfolio/og-cover.png">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .tool-wrap { padding: 36px 22px 72px; }
+    .tool-head { text-align: center; max-width: 780px; margin: 0 auto 28px; }
+    .tool-head h1 { margin: 8px 0 10px; font-size: 32px; line-height: 1.25; }
+    .tool-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
+    .tool-panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .field-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+    .inp, .txa, .sel { width: 100%; background: #0b1120; border: 1px solid #334155; color: #f8fafc; border-radius: 9px; padding: 10px 12px; font: 13.5px/1.55 inherit; }
+    .inp:focus, .txa:focus, .sel:focus { outline: none; border-color: var(--accent); }
+    .txa { min-height: 280px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .chk-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .chk-lbl { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: #e2e8f0; cursor: pointer; }
+    .chk-lbl input { accent-color: var(--accent); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .preview-box { border-radius: 14px; padding: 22px; border: 1px solid var(--border); min-height: 360px; }
+    .preview-box.t-paper { background: #f8fafc; color: #0f172a; --c-card: #fff; --c-user: #ecfdf5; --c-border: #e2e8f0; --c-accent: #059669; --c-muted: #64748b; }
+    .preview-box.t-midnight { background: #0b1120; color: #f1f5f9; --c-card: #111827; --c-user: #064e3b; --c-border: #1e293b; --c-accent: #34d399; --c-muted: #94a3b8; }
+    .preview-box.t-warm { background: #f7f3eb; color: #1c1917; --c-card: #fffdf9; --c-user: #fef3c7; --c-border: #e7e0d3; --c-accent: #b45309; --c-muted: #78716c; }
+    .preview-box.t-emerald { background: #ecfdf5; color: #064e3b; --c-card: #fff; --c-user: #d1fae5; --c-border: #a7f3d0; --c-accent: #10b981; --c-muted: #047857; }
+    .pv-k { font-size: 11px; font-weight: 800; color: var(--c-accent); letter-spacing: 0.06em; }
+    .pv-h { margin: 6px 0 14px; font-size: 21px; line-height: 1.3; }
+    .pv-item { background: var(--c-card); border: 1px solid var(--c-border); border-radius: 11px; padding: 14px 16px; margin-bottom: 12px; }
+    .pv-item.user { background: var(--c-user); border-color: var(--c-accent); }
+    .pv-role { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--c-border); margin-bottom: 8px; }
+    .pv-item.user .pv-role { background: var(--c-accent); color: #fff; }
+    .pv-txt { white-space: pre-wrap; word-break: break-word; font-size: 13.5px; line-height: 1.65; }
+    .pv-code { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px; margin: 8px 0; overflow: auto; font: 12.5px/1.5 Consolas, monospace; }
+    .upsell { margin-top: 28px; background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(15,23,42,0.9)); border: 1px solid rgba(16,185,129,0.4); border-radius: 16px; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .toast-bar { position: fixed; bottom: 20px; right: 20px; background: #065f46; color: #ecfdf5; border: 1px solid #10b981; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; display: none; z-index: 90; }
+    @media (max-width: 900px) { .tool-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./" class="brand">SayFolio <span class="zh-sub">语册</span></a>
+      <nav class="nav-links">
+        <a href="./">Extension</a>
+        <a href="#upsell">Pro ($9.90)</a>
+        <a href="privacy.html">Privacy</a>
+        <button id="langToggle" class="btn ghost small" type="button">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container tool-wrap">
+    <div class="tool-head">
+      <div class="eyebrow" id="tBadge">FREE 100% LOCAL WEB TOOL · ZERO UPLOADS</div>
+      <h1 id="tTitle">AI Chat to Shareable PNG Card &amp; Secret Redactor</h1>
+      <p class="muted" id="tSub">Paste any ChatGPT, Claude, Gemini, or DeepSeek conversation below. Auto-redact API keys &amp; emails offline and download a crisp 2x Retina PNG card or Obsidian Markdown in seconds.</p>
+    </div>
+
+    <div class="tool-grid">
+      <section class="tool-panel">
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="chatTitle" id="lblTitle">Card Title</label>
+            <input id="chatTitle" class="inp" type="text" value="Zero-Server Local-First Extension Architecture">
+          </div>
+          <div>
+            <label class="field-label" for="chatPlatform" id="lblPlat">AI Platform</label>
+            <select id="chatPlatform" class="sel">
+              <option value="CLAUDE">Claude</option>
+              <option value="CHATGPT">ChatGPT</option>
+              <option value="GEMINI">Gemini</option>
+              <option value="DEEPSEEK">DeepSeek</option>
+              <option value="AI CHAT">Other AI Chat</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="chatTheme" id="lblTheme">Card Theme</label>
+          <select id="chatTheme" class="sel">
+            <option value="paper">Minimal Paper</option>
+            <option value="midnight">Midnight Code</option>
+            <option value="warm">Warm Editorial</option>
+            <option value="emerald">Emerald Mint</option>
+          </select>
+        </div>
+
+        <div class="chk-row">
+          <label class="chk-lbl"><input id="optRedact" type="checkbox" checked> <span id="lblRedact">Auto-Redact Secrets (API keys, emails, paths)</span></label>
+          <label class="chk-lbl"><input id="optYaml" type="checkbox" checked> <span id="lblYaml">Obsidian YAML Header</span></label>
+        </div>
+
+        <div>
+          <label class="field-label" for="chatInput" id="lblInput">Paste Chat (Separate turns with You: / AI: or ---)</label>
+          <textarea id="chatInput" class="txa">You: How can I verify Pro licenses offline without running a server? My key is sk-proj-9f8e7d6c5b4a3210abcdef123456 and email is dev@example.com.
+
+AI: Use WebCrypto ECDSA P-256! Keep the private signing key strictly offline and embed only the public JWK inside your extension:
+
+```js
+const ok = await crypto.subtle.verify(
+  { name: "ECDSA", hash: "SHA-256" },
+  publicKey, signatureBytes, payloadBytes
+);
+```
+
+Zero backend costs, zero latency, and works forever even offline.</textarea>
+        </div>
+
+        <div class="btn-row">
+          <button id="btnPng" class="btn primary" type="button">Download 2x PNG Card</button>
+          <button id="btnMd" class="btn secondary" type="button">Copy Obsidian Markdown</button>
+          <button id="btnClear" class="btn ghost" type="button">Clear</button>
+        </div>
+      </section>
+
+      <section class="tool-panel">
+        <div class="field-label" id="lblPreview">Live Card Preview (100% Local Canvas)</div>
+        <div id="livePreview" class="preview-box t-paper"></div>
+      </section>
+    </div>
+
+    <div id="upsell" class="upsell">
+      <div>
+        <h3 style="margin:0 0 6px" id="upTitle">Want 1-Click Extraction Directly Inside ChatGPT, Claude, Gemini &amp; DeepSeek?</h3>
+        <p class="muted" style="margin:0" id="upDesc">Skip copy-pasting. Install SayFolio Extension to cherry-pick exact turns, export watermark-free Print PDF, Searchable HTML &amp; 2x PNG cards — $9.90 / ¥29 lifetime, zero subscriptions.</p>
+      </div>
+      <div class="btn-row">
+        <a href="https://guimofu.gumroad.com/l/sayfolio-pro" target="_blank" rel="noopener noreferrer" class="btn primary" id="upCta">Get SayFolio Pro ($9.90)</a>
+        <a href="./" class="btn ghost" id="upHome">Learn More</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast-bar"></div>
+
+  <script>
+  (function () {
+    const THEMES = {
+      paper: { bg: '#f8fafc', card: '#ffffff', text: '#0f172a', muted: '#64748b', accent: '#059669', userBg: '#ecfdf5', border: '#e2e8f0', codeBg: '#0f172a', codeText: '#e2e8f0' },
+      midnight: { bg: '#0b1120', card: '#111827', text: '#f1f5f9', muted: '#94a3b8', accent: '#34d399', userBg: '#064e3b', border: '#1e293b', codeBg: '#020617', codeText: '#e2e8f0' },
+      warm: { bg: '#f7f3eb', card: '#fffdf9', text: '#1c1917', muted: '#78716c', accent: '#b45309', userBg: '#fef3c7', border: '#e7e0d3', codeBg: '#1c1917', codeText: '#f5f5f4' },
+      emerald: { bg: '#ecfdf5', card: '#ffffff', text: '#064e3b', muted: '#047857', accent: '#10b981', userBg: '#d1fae5', border: '#a7f3d0', codeBg: '#022c22', codeText: '#d1fae5' },
+    };
+
+    let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    const els = {
+      langToggle: document.getElementById('langToggle'),
+      chatTitle: document.getElementById('chatTitle'),
+      chatPlatform: document.getElementById('chatPlatform'),
+      chatTheme: document.getElementById('chatTheme'),
+      optRedact: document.getElementById('optRedact'),
+      optYaml: document.getElementById('optYaml'),
+      chatInput: document.getElementById('chatInput'),
+      livePreview: document.getElementById('livePreview'),
+      btnPng: document.getElementById('btnPng'),
+      btnMd: document.getElementById('btnMd'),
+      btnClear: document.getElementById('btnClear'),
+      toast: document.getElementById('toast'),
+    };
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.style.display = 'block';
+      clearTimeout(window.__sfT);
+      window.__sfT = setTimeout(function () { els.toast.style.display = 'none'; }, 2400);
+    }
+
+    function redactSecrets(text) {
+      if (!els.optRedact.checked) return String(text || '');
+      return String(text || '')
+        .replace(/\bsk-(?:proj-|ant-api\d+-|live-|test-)?[A-Za-z0-9_-]{16,}\b/g, '[REDACTED_API_KEY]')
+        .replace(/\b(?:ghp|gho|ghu|ghs|github_pat)_[A-Za-z0-9_]{20,}\b/g, '[REDACTED_GH_TOKEN]')
+        .replace(/\bAKIA[0-9A-Z]{16}\b/g, '[REDACTED_AWS_KEY]')
+        .replace(/\b(Bearer\s+)[A-Za-z0-9._-]{20,}\b/gi, '$1[REDACTED_TOKEN]')
+        .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '[REDACTED_EMAIL]')
+        .replace(/([A-Za-z]:\\Users\\)[^\\/\s"'`]+/g, '$1[USER]')
+        .replace(/(\/(?:Users|home)\/)[^/\s"'`]+/g, '$1[USER]');
+    }
+
+    function parseTurns(raw) {
+      const src = String(raw || '').replace(/\r\n/g, '\n').trim();
+      if (!src) return [];
+      const re = /(?:^|\n)(?:###?\s*)?(You|User|Human|Prompt|提问|我|AI|Assistant|ChatGPT|Claude|Gemini|DeepSeek|回答)\s*[:：]\s*\n?/gi;
+      const matches = Array.from(src.matchAll(re));
+      const turns = [];
+      if (matches.length >= 1) {
+        for (let i = 0; i < matches.length; i++) {
+          const label = matches[i][1];
+          const start = matches[i].index + matches[i][0].length;
+          const end = i + 1 < matches.length ? matches[i + 1].index : src.length;
+          const body = src.slice(start, end).trim();
+          if (!body) continue;
+          const role = /^(You|User|Human|Prompt|提问|我)$/i.test(label) ? 'user' : 'assistant';
+          turns.push({ role, text: redactSecrets(body) });
+        }
+      } else if (src.includes('\n---\n')) {
+        src.split(/\n---\n/g).map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (b, idx) {
+          turns.push({ role: idx % 2 === 0 ? 'user' : 'assistant', text: redactSecrets(b) });
+        });
+      } else {
+        turns.push({ role: 'assistant', text: redactSecrets(src) });
+      }
+      return turns;
+    }
+
+    function splitBlocks(txt) {
+      const lines = String(txt || '').split('\n');
+      const out = [];
+      let i = 0;
+      while (i < lines.length) {
+        const m = lines[i].match(/^```([a-zA-Z0-9_+#.-]*)\s*$/);
+        if (m) {
+          const codeLang = m[1] || 'code';
+          const buf = [];
+          i++;
+          while (i < lines.length && !lines[i].startsWith('```')) { buf.push(lines[i]); i++; }
+          i++;
+          out.push({ type: 'code', lang: codeLang, text: buf.join('\n') });
+          continue;
+        }
+        const buf = [];
+        while (i < lines.length && !lines[i].startsWith('```')) { buf.push(lines[i]); i++; }
+        const s = buf.join('\n').trim();
+        if (s) out.push({ type: 'text', text: s });
+      }
+      return out;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderPreview() {
+      const th = els.chatTheme.value;
+      els.livePreview.className = 'preview-box t-' + th;
+      const title = redactSecrets(els.chatTitle.value || 'AI Conversation');
+      const plat = els.chatPlatform.value;
+      const turns = parseTurns(els.chatInput.value);
+      let html = '<div class="pv-k">SAYFOLIO · ' + escapeHtml(plat) + ' · ' + turns.length + ' TURNS</div>';
+      html += '<h2 class="pv-h">' + escapeHtml(title) + '</h2>';
+      turns.forEach(function (t, idx) {
+        const roleTxt = t.role === 'user' ? (lang === 'zh' ? '提问' : 'YOU') : (lang === 'zh' ? 'AI 回答' : 'ASSISTANT');
+        const blocks = splitBlocks(t.text).map(function (b) {
+          if (b.type === 'code') return '<pre class="pv-code">' + escapeHtml(b.text) + '</pre>';
+          return '<div class="pv-txt">' + escapeHtml(b.text) + '</div>';
+        }).join('');
+        html += '<div class="pv-item ' + t.role + '"><span class="pv-role">#' + (idx + 1) + ' · ' + roleTxt + '</span>' + blocks + '</div>';
+      });
+      els.livePreview.innerHTML = html;
+    }
+
+    function wrapText(ctx, text, maxW) {
+      const lines = [];
+      String(text || '').split('\n').forEach(function (para) {
+        if (!para.trim()) { lines.push(''); return; }
+        const tokens = para.match(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]|[^\s\u4e00-\u9fff]+|\s+/g) || [para];
+        let line = '';
+        for (let i = 0; i < tokens.length; i++) {
+          const test = line + tokens[i];
+          if (ctx.measureText(test).width > maxW && line.length > 0) {
+            lines.push(line.trimEnd());
+            line = tokens[i].trimStart();
+          } else { line = test; }
+        }
+        if (line) lines.push(line.trimEnd());
+      });
+      return lines;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function downloadPng() {
+      const turns = parseTurns(els.chatInput.value);
+      if (turns.length === 0) return;
+      const theme = THEMES[els.chatTheme.value] || THEMES.paper;
+      const title = redactSecrets(els.chatTitle.value || 'AI Conversation');
+      const plat = els.chatPlatform.value;
+      const scale = 2, W = 900, padX = 48, innerW = W - padX * 2, cardPad = 24, contentW = innerW - cardPad * 2;
+      const sans = '"Segoe UI","PingFang SC","Microsoft YaHei",-apple-system,sans-serif';
+      const mono = 'Consolas,ui-monospace,monospace';
+      const mc = document.createElement('canvas').getContext('2d');
+      mc.font = '700 28px ' + sans;
+      const tLines = wrapText(mc, title, innerW);
+      let H = 56 + tLines.length * 38 + 44;
+
+      const laid = turns.map(function (t, idx) {
+        const blks = splitBlocks(t.text);
+        let bh = 54;
+        const mblks = blks.map(function (b) {
+          if (b.type === 'code') {
+            mc.font = '14px ' + mono;
+            const ls = wrapText(mc, b.text, contentW - 28);
+            const h = 30 + ls.length * 22 + 16;
+            bh += h + 12;
+            return { type: 'code', lang: b.lang, lines: ls, h: h };
+          }
+          mc.font = '16px ' + sans;
+          const ls = wrapText(mc, b.text, contentW);
+          const h = ls.length * 26;
+          bh += h + 12;
+          return { type: 'text', lines: ls, h: h };
+        });
+        bh += 16;
+        H += bh + 18;
+        return { t: t, idx: idx, blks: mblks, h: bh };
+      });
+      H = Math.min(Math.max(H + 64, 400), 14000);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale; canvas.height = H * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.fillStyle = theme.bg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = theme.accent; ctx.fillRect(0, 0, W, 8);
+
+      let y = 44;
+      ctx.font = '700 12px ' + sans; ctx.fillStyle = theme.accent;
+      ctx.fillText('SAYFOLIO · ' + plat + ' · ' + new Date().toISOString().slice(0, 10), padX, y);
+      y += 36;
+      ctx.font = '700 28px ' + sans; ctx.fillStyle = theme.text;
+      tLines.forEach(function (l) { ctx.fillText(l, padX, y); y += 38; });
+      y += 10;
+
+      laid.forEach(function (item) {
+        const isU = item.t.role === 'user';
+        roundRect(ctx, padX, y, innerW, item.h, 14);
+        ctx.fillStyle = isU ? theme.userBg : theme.card; ctx.fill();
+        ctx.strokeStyle = isU ? theme.accent : theme.border; ctx.lineWidth = 1.5; ctx.stroke();
+
+        const rTxt = '#' + (item.idx + 1) + ' · ' + (isU ? (lang === 'zh' ? '提问' : 'YOU') : (lang === 'zh' ? 'AI 回答' : 'ASSISTANT'));
+        ctx.font = '700 11.5px ' + sans;
+        const pw = ctx.measureText(rTxt).width + 20;
+        roundRect(ctx, padX + cardPad, y + 16, pw, 24, 12);
+        ctx.fillStyle = isU ? theme.accent : theme.border; ctx.fill();
+        ctx.fillStyle = isU ? '#fff' : theme.text;
+        ctx.fillText(rTxt, padX + cardPad + 10, y + 32);
+
+        let by = y + 60;
+        item.blks.forEach(function (b) {
+          if (b.type === 'code') {
+            roundRect(ctx, padX + cardPad, by, contentW, b.h, 9);
+            ctx.fillStyle = theme.codeBg; ctx.fill();
+            ctx.font = '700 10.5px ' + mono; ctx.fillStyle = '#94a3b8';
+            ctx.fillText(b.lang.toUpperCase(), padX + cardPad + 14, by + 18);
+            ctx.font = '14px ' + mono; ctx.fillStyle = theme.codeText;
+            let cy = by + 40;
+            b.lines.forEach(function (cl) { ctx.fillText(cl, padX + cardPad + 14, cy); cy += 22; });
+            by += b.h + 12;
+          } else {
+            ctx.font = '16px ' + sans; ctx.fillStyle = theme.text;
+            b.lines.forEach(function (tl) { ctx.fillText(tl, padX + cardPad, by + 15); by += 26; });
+            by += 12;
+          }
+        });
+        y += item.h + 18;
+      });
+
+      ctx.font = '600 12px ' + sans; ctx.fillStyle = theme.muted;
+      ctx.fillText('Created locally with SayFolio · https://guimo555.github.io/sayfolio/', padX, H - 24);
+
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'sayfolio-chat-card.png';
+      a.click();
+      showToast(lang === 'zh' ? '2 倍高清长图 PNG 已下载！' : '2x Retina PNG card downloaded!');
+    }
+
+    function copyMarkdown() {
+      const turns = parseTurns(els.chatInput.value);
+      if (turns.length === 0) return;
+      const title = redactSecrets(els.chatTitle.value || 'AI Conversation');
+      const plat = els.chatPlatform.value;
+      const date = new Date().toISOString().slice(0, 10);
+      const lines = [];
+      if (els.optYaml.checked) {
+        lines.push('---', 'title: "' + title.replace(/"/g, '\\"') + '"', 'platform: ' + plat.toLowerCase(), 'exported: ' + date, 'tags: [ai-chat, ' + plat.toLowerCase().replace(/\s+/g, '-') + ']', '---', '');
+      }
+      lines.push('# ' + title, '');
+      turns.forEach(function (t, i) {
+        lines.push('## ' + (i + 1) + '. ' + (t.role === 'user' ? 'You' : 'Assistant (' + plat + ')'), '', t.text, '');
+      });
+      navigator.clipboard.writeText(lines.join('\n')).then(function () {
+        showToast(lang === 'zh' ? 'Obsidian Markdown 已复制到剪贴板！' : 'Obsidian Markdown copied to clipboard!');
+      });
+    }
+
+    function applyLang() {
+      const zh = lang === 'zh';
+      els.langToggle.textContent = zh ? 'EN' : '中文';
+      document.getElementById('tBadge').textContent = zh ? '免费 100% 本地在线微工具 · 零数据上传' : 'FREE 100% LOCAL WEB TOOL · ZERO UPLOADS';
+      document.getElementById('tTitle').textContent = zh ? 'AI 对话分享长图生成器 & 本地密钥脱敏器' : 'AI Chat to Shareable PNG Card & Secret Redactor';
+      document.getElementById('tSub').textContent = zh ? '粘贴任意 ChatGPT / Claude / Gemini / DeepSeek 对话，本地一键脱敏 API 密钥与邮箱，直接下载 2 倍高清分享长图 PNG 或复制 Obsidian Markdown。' : 'Paste any ChatGPT, Claude, Gemini, or DeepSeek conversation below. Auto-redact API keys & emails offline and download a crisp 2x Retina PNG card or Obsidian Markdown in seconds.';
+      document.getElementById('lblRedact').textContent = zh ? '本地自动脱敏（API 密钥 / 邮箱 / 本机路径）' : 'Auto-Redact Secrets (API keys, emails, paths)';
+      document.getElementById('lblYaml').textContent = zh ? '附带 Obsidian YAML 属性头' : 'Obsidian YAML Header';
+      els.btnPng.textContent = zh ? '下载 2 倍高清长图 PNG' : 'Download 2x PNG Card';
+      els.btnMd.textContent = zh ? '复制 Obsidian Markdown' : 'Copy Obsidian Markdown';
+      els.btnClear.textContent = zh ? '清空' : 'Clear';
+      document.getElementById('upTitle').textContent = zh ? '想在 ChatGPT / Claude / Gemini / DeepSeek 里免复制一键提取？' : 'Want 1-Click Extraction Directly Inside ChatGPT, Claude, Gemini & DeepSeek?';
+      document.getElementById('upDesc').textContent = zh ? '安装 SayFolio（语册）浏览器扩展：精准勾选任意问答轮次，离线导出无水印 PDF、可搜索单文件 HTML 与 2 倍高清长图——¥29 / $9.90 永久买断，零订阅费。' : 'Skip copy-pasting. Install SayFolio Extension to cherry-pick exact turns, export watermark-free Print PDF, Searchable HTML & 2x PNG cards — $9.90 / ¥29 lifetime, zero subscriptions.';
+      renderPreview();
+    }
+
+    els.langToggle.addEventListener('click', function () { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); });
+    ['input', 'change'].forEach(function (ev) {
+      els.chatTitle.addEventListener(ev, renderPreview);
+      els.chatPlatform.addEventListener(ev, renderPreview);
+      els.chatTheme.addEventListener(ev, renderPreview);
+      els.optRedact.addEventListener(ev, renderPreview);
+      els.chatInput.addEventListener(ev, renderPreview);
+    });
+    els.btnPng.addEventListener('click', downloadPng);
+    els.btnMd.addEventListener('click', copyMarkdown);
+    els.btnClear.addEventListener('click', function () { els.chatInput.value = ''; renderPreview(); });
+    applyLang();
+  })();
+  </script>
+</body>
+</html>
