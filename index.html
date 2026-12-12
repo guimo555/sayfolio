@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SayFolio (语册) — 100% Local AI Chat Exporter for ChatGPT, Claude, Gemini & DeepSeek</title>
+  <meta name="description" content="Export ChatGPT, Claude, Gemini & DeepSeek chats 100% locally. Pick exact turns, redact API keys, and save clean Markdown, High-DPI PNG Cards, Print PDF, or Searchable HTML. Pay once ($9.90 / ¥29), own forever.">
+  <meta property="og:title" content="SayFolio — 100% Local AI Chat Exporter">
+  <meta property="og:description" content="Pick exact Q&A turns from ChatGPT, Claude, Gemini & DeepSeek. Export to Markdown, Long PNG, Print PDF, or Searchable HTML — zero cloud servers, one-time purchase.">
+  <meta property="og:image" content="https://guimo555.github.io/sayfolio/og-cover.png">
+  <meta property="og:url" content="https://guimo555.github.io/sayfolio/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./" class="brand">SayFolio <span class="zh-sub">语册</span></a>
+      <nav class="nav-links">
+        <a href="#preview" data-i18n="navPreview">Live Preview</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+        <button id="langBtn" class="btn ghost small" type="button">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow" data-i18n="heroBadge">100% LOCAL · ZERO CLOUD · ONE-TIME PURCHASE</div>
+        <h1 data-i18n="heroTitle">Export AI Chats in One Click — Without Uploading a Single Prompt.</h1>
+        <p class="lead" data-i18n="heroLead">Cherry-pick exact turns from ChatGPT, Claude, Gemini &amp; DeepSeek. Auto-redact secrets locally and export to clean Markdown, High-DPI PNG share cards, Print PDF, or single-file Searchable HTML.</p>
+        <div class="cta-row">
+          <a id="ctaBuyGlobal" href="https://guimofu.gumroad.com/l/sayfolio-pro" target="_blank" rel="noopener noreferrer" class="btn primary" data-i18n="ctaPro">Get SayFolio Pro — $9.90 Lifetime</a>
+          <a id="ctaEdge" href="#install" class="btn secondary" data-i18n="ctaInstall">Install Browser Extension</a>
+        </div>
+        <div class="trust-row">
+          <span data-i18n="trust1">ChatGPT · Claude · Gemini · DeepSeek</span>
+          <span data-i18n="trust2">Offline ECDSA License</span>
+          <span data-i18n="trust3">No Subscription Ever</span>
+        </div>
+      </div>
+
+      <div id="preview" class="demo-card">
+        <div class="demo-top">
+          <div class="demo-tabs">
+            <button class="dtab active" data-fmt="card" type="button">Long PNG Card</button>
+            <button class="dtab" data-fmt="md" type="button">Markdown + Obsidian</button>
+            <button class="dtab" data-fmt="html" type="button">Searchable HTML</button>
+          </div>
+          <label class="redact-toggle">
+            <input id="demoRedact" type="checkbox" checked>
+            <span data-i18n="demoRedactLabel">Redact Secrets</span>
+          </label>
+        </div>
+        <div id="demoOutput" class="demo-body"></div>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <h2 class="sec-title" data-i18n="featHeading">Built for Power Users Who Own Their Knowledge</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-kicker">01 · SELECTIVE PICKER</div>
+          <h3 data-i18n="f1Title">Cherry-Pick Exact Q&amp;A Turns</h3>
+          <p data-i18n="f1Desc">Skip broken retries and side tangents. Check only the turns that matter—or filter by AI answers / prompts in one click.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">02 · 4 OFFLINE FORMATS</div>
+          <h3 data-i18n="f2Title">Markdown, PNG, PDF &amp; HTML</h3>
+          <p data-i18n="f2Desc">Preserves fenced code blocks with language tags, Markdown tables, headings, and KaTeX LaTeX formulas across every export format.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">03 · PRIVACY &amp; REDACTION</div>
+          <h3 data-i18n="f3Title">Auto-Redact Secrets Locally</h3>
+          <p data-i18n="f3Desc">One checkbox masks API keys (sk-...), GitHub tokens, emails, and local paths before you share screenshots or commit notes.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">04 · OBSIDIAN READY</div>
+          <h3 data-i18n="f4Title">Obsidian YAML Frontmatter</h3>
+          <p data-i18n="f4Desc">Automatically attaches clean YAML frontmatter (title, platform, source URL, date, tags) for instant drop-in to your Obsidian vault.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">05 · ZERO-CDN ARCHIVE</div>
+          <h3 data-i18n="f5Title">Searchable Single-File HTML</h3>
+          <p data-i18n="f5Desc">Exports an offline HTML knowledge file with live keyword filter, sidebar outline, Dark/Light switch, and Copy buttons on every code block.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker">06 · NO CLOUD SERVERS</div>
+          <h3 data-i18n="f6Title">True Offline ECDSA Licensing</h3>
+          <p data-i18n="f6Desc">No account signup, no tracking, no license server that can shut down. Your Pro key verifies cryptographically inside your browser.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" class="section container">
+      <h2 class="sec-title" data-i18n="priceHeading">Simple, Honest Pricing — Zero Subscriptions</h2>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div class="price-tier" data-i18n="tierFree">Free Forever</div>
+          <div class="price-num">$0</div>
+          <p class="muted" data-i18n="freeSub">Everything you need for daily Markdown exports.</p>
+          <ul class="price-list">
+            <li data-i18n="fp1">ChatGPT, Claude, Gemini &amp; DeepSeek extraction</li>
+            <li data-i18n="fp2">Selective turn picker (up to 25 turns/export)</li>
+            <li data-i18n="fp3">1-click Copy &amp; Download clean Markdown</li>
+            <li data-i18n="fp4">Minimal Paper editorial preview</li>
+            <li data-i18n="fp5">100% local &amp; zero cloud servers</li>
+          </ul>
+          <a href="#install" class="btn secondary full" data-i18n="btnFreeStart">Start Free</a>
+        </article>
+
+        <article class="price-card featured">
+          <div class="price-tier accent" data-i18n="tierPro">Pro Lifetime</div>
+          <div class="price-num">$9.90 <span class="price-alt">/ ¥29</span></div>
+          <p class="muted" data-i18n="proSub">Pay once. Unlock every format offline forever.</p>
+          <ul class="price-list">
+            <li data-i18n="pp1">Unlimited turns &amp; unlimited local archive</li>
+            <li data-i18n="pp2">High-DPI 2x Shareable Long PNG Cards (4 themes)</li>
+            <li data-i18n="pp3">Branded Print PDF with zero watermark</li>
+            <li data-i18n="pp4">Standalone Searchable HTML Archive</li>
+            <li data-i18n="pp5">Obsidian YAML + Local Secret Redaction</li>
+            <li data-i18n="pp6">Instant offline ECDSA key delivery</li>
+          </ul>
+          <div class="buy-stack">
+            <a href="https://guimofu.gumroad.com/l/sayfolio-pro" target="_blank" rel="noopener noreferrer" class="btn primary full" data-i18n="btnBuyGlobal">Buy Global ($9.90 · Gumroad)</a>
+            <a href="https://afdian.com/a/guimo555" target="_blank" rel="noopener noreferrer" class="btn ghost full" data-i18n="btnBuyCn">中国区买断 (¥29 · 爱发电)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="section container install-box">
+      <h2 data-i18n="installTitle">Ready to Own Your AI Conversations?</h2>
+      <p class="muted" data-i18n="installDesc">Works on Microsoft Edge, Google Chrome, Brave, and Arc (Manifest V3). Submitted to Microsoft Edge Add-ons; Pro buyers receive instant offline activation key + direct package instructions.</p>
+      <div class="cta-row center">
+        <a href="https://guimofu.gumroad.com/l/sayfolio-pro" target="_blank" rel="noopener noreferrer" class="btn primary" data-i18n="btnBuyGlobal">Buy Global ($9.90 · Gumroad)</a>
+        <a href="https://guimo555.github.io/stepfolio/" target="_blank" rel="noopener noreferrer" class="btn ghost" data-i18n="siblingLink">Also try StepFolio — Local Visual SOP Recorder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div>© 2026 SayFolio (语册) · Built 100% Local-First</div>
+    <div class="foot-links">
+      <a href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+      <a href="https://guimo555.github.io/stepfolio/">StepFolio</a>
+      <a href="https://github.com/guimo555/sayfolio">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

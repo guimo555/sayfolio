@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://guimo555.github.io/sayfolio/sitemap.xml

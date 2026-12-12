@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — SayFolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./" class="brand">SayFolio <span class="zh-sub">语册</span></a>
+      <a href="./" class="btn ghost">Back to Home</a>
+    </div>
+  </header>
+  <main class="container legal">
+    <h1>Privacy Policy / 隐私政策</h1>
+    <p class="muted">Last updated: December 12, 2026</p>
+
+    <h2>1. 100% Local Processing (Zero Cloud Servers)</h2>
+    <p>SayFolio runs entirely inside your browser. When you click "Extract Current Chat", SayFolio reads the active tab's DOM locally using Chrome/Edge's <code>activeTab</code> and <code>scripting</code> APIs, converts the conversation into Markdown, PNG, PDF, or HTML on your own device, and stores saved chats exclusively in your browser's local IndexedDB/storage.</p>
+
+    <h2>2. Zero Data Collection & Zero Telemetry</h2>
+    <p>SayFolio does <strong>not</strong> collect, transmit, sell, or store any of your prompts, AI responses, browsing history, cookies, or personal information on any remote server. We run no analytics trackers and no remote logging endpoints inside the extension.</p>
+
+    <h2>3. Offline Cryptographic License Verification</h2>
+    <p>Pro license keys (<code>SAYPRO-...</code>) are verified 100% offline using your browser's built-in WebCrypto ECDSA P-256 verification against an embedded public key. Activation requires zero network requests. Purchases are processed externally by Gumroad (global) or Afdian (China) under their respective privacy policies.</p>
+
+    <h2>4. Minimal Permissions</h2>
+    <ul>
+      <li><code>activeTab</code> &amp; <code>scripting</code>: Used strictly when you click the SayFolio icon or press the shortcut to extract the conversation from the currently active tab.</li>
+      <li><code>storage</code> &amp; <code>unlimitedStorage</code>: Used to store your language preference, offline Pro license key, and local chat archive in your browser.</li>
+    </ul>
+
+    <h2>5. 中文摘要（隐私承诺）</h2>
+    <p>SayFolio（语册）是一款 100% 离线本地运行的浏览器扩展：不设后端服务器、不上传聊天记录、不包含任何统计埋点。所有对话提取、敏感密钥脱敏、长图渲染、PDF 排版和专业版 ECDSA 离线授权校验均在你的本地浏览器中完成，你可以随时删除本地归档或卸载扩展以清除全部数据。</p>
+
+    <h2>6. Contact</h2>
+    <p>Questions? Open an issue or reach out via <a href="https://github.com/guimo555/sayfolio">github.com/guimo555/sayfolio</a>.</p>
+  </main>
+</body>
+</html>
